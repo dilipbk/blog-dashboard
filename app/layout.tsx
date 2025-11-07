@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/providers/ThemeProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const InterRegular = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const InterTight = Inter_Tight({
+  variable: "--font-inter-thin",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -23,11 +25,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html className="**:transition-colors duration-1000" lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-dvh p-0 m-0 bg-background`}
+        className={`${InterRegular.variable} ${InterTight.variable} bg-background text-foreground antialiased min-h-dvh p-0 m-0`}
       >
-        {children}
+        <ThemeProvider>
+          <div id="main">{children}</div>
+        </ThemeProvider>
       </body>
     </html>
   );
