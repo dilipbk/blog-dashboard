@@ -1,22 +1,59 @@
-import { InputProps } from "./interface";
+import { cn } from "@/utils/cn";
+import { cva, VariantProps } from "class-variance-authority";
 
-const Input = ({
+const inputVariants = cva(
+  "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input h-10 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  {
+    variants: {
+      variant: {
+        default: "border-input",
+        outline: "border-none border-b border-border",
+        link: "border-none",
+      },
+      inputSize: {
+        default: "h-11 has-[>svg]:px-3",
+        sm: "h-9 rounded-md gap-1.5 has-[>svg]:px-2.5",
+        lg: "h-12 rounded-lg has-[>svg]:px-4",
+        xl: "h-14 rounded-lg has-[>svg]:px-4",
+        "2xl": "h-16 rounded-xl has-[>svg]:px-4",
+        icon: "size-9",
+        "icon-sm": "size-8",
+        "icon-lg": "size-10",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      inputSize: "default",
+    },
+  }
+);
+
+interface InputProps
+  extends React.InputHTMLAttributes<HTMLInputElement>,
+    VariantProps<typeof inputVariants> {
+  label?: string;
+  optional?: boolean;
+}
+
+const Input: React.FC<InputProps> = ({
   id,
   type = "text",
   name,
   label,
   className,
+  variant,
+  inputSize,
   optional,
   ...rest
-}: InputProps) => {
+}) => {
   return (
-    <label className=" w-full flex flex-col gap-3" htmlFor={id}>
+    <label className="w-full flex flex-col gap-3" htmlFor={id}>
       <p className="font-medium">
         {label}{" "}
         {optional && <span className="text-foreground/60">(optional)</span>}
       </p>
       <input
-        className={`p-3 border border-border focus:ring-1 focus:ring-ring  rounded-lg outline-none ${className}`}
+        className={cn(inputVariants({ variant, inputSize }), className)}
         type={type}
         name={name}
         id={id}

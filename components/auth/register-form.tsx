@@ -1,3 +1,5 @@
+import { Button } from "../common/button";
+import Icon from "../common/icon";
 import Input from "../common/input";
 
 const RegisterForm = () => {
@@ -8,7 +10,7 @@ const RegisterForm = () => {
         id="name"
         name="name"
         label="Name"
-        optional
+        // inputSize="lg"
         autoFocus
       />
       <Input
@@ -16,27 +18,28 @@ const RegisterForm = () => {
         id="email"
         name="email"
         label="Email"
+        // inputSize="lg"
       />
       <Input
         type="password"
-        placeholder="********"
+        placeholder="Password"
         id="password"
         name="password"
         label="Password"
+        // inputSize="lg"
       />
       <Input
         type="password"
-        placeholder="********"
+        placeholder="Repeat Password"
         id="confirm-password"
         name="password"
         label="Confirm Password"
+        // inputSize="lg"
       />
-      <button
-        className="text-center font-semibold bg-foreground text-background w-full block p-3 rounded-xl mt-6 hover:bg-foreground/80 hover:text-background/80"
-        type="submit"
-      >
-        Create Account
-      </button>
+
+      <Button size="xl" className="w-full font-semibold text-base">
+        Create account
+      </Button>
     </form>
   );
 };
