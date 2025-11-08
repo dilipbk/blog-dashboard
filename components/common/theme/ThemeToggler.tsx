@@ -8,11 +8,7 @@ const ThemeToggler = () => {
   const { theme, toggleTheme } = useThemeStore();
   const iconName = theme === "dark" ? "sun" : "moon";
   return (
-    <Button
-      onClick={toggleTheme}
-      //   className="p-3 rounded-lg border border-foreground/70 hover:opacity-65"
-      variant="secondary"
-    >
+    <Button onClick={toggleTheme} variant="secondary">
       <Icon size={16} name={iconName} />
     </Button>
   );
