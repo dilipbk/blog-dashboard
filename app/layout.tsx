@@ -25,10 +25,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className="**:transition-colors duration-1000" lang="en">
+    <html lang="en">
       <body
-        className={`${InterRegular.variable} ${InterTight.variable} bg-background text-foreground antialiased min-h-dvh p-0 m-0`}
+        className={`${InterRegular.variable} ${InterTight.variable} **:transition-[background,border] duration-200 bg-background text-foreground antialiased min-h-dvh p-0 m-0`}
       >
+        {/* background circles */}
+        <div className="absolute w-[250px] h-[250px] aspect-square bg-primary/10 rounded-full blur-3xl -z-10 top-0 left-0" />
+        <div className="absolute w-[250px] h-[250px] aspect-square bg-primary/10 rounded-full blur-3xl -z-10 bottom-0 right-0" />
         <ThemeProvider>
           <div id="main">{children}</div>
         </ThemeProvider>

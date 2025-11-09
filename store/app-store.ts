@@ -21,3 +21,19 @@ export const useThemeStore = create<ThemeState>()(
     { name: appStorageKeys.theme } // localStorage key
   )
 );
+
+interface SideBarState {
+  open: boolean;
+  toggleSidebar: () => void;
+}
+
+export const useSideBarStore = create<SideBarState>()(
+  persist(
+    (set) => ({
+      open: true,
+      toggleSidebar: () =>
+        set((state) => ({ open: state.open ? false : true })),
+    }),
+    { name: appStorageKeys.sidebarVisibility } // localStorage key
+  )
+);

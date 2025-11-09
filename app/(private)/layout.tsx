@@ -8,11 +8,14 @@ const DashboardLayout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <div className="layout relative min-h-dvh">
-      <Header />
-      <main className="flex gap-3 p-4">
-        <SideBar />
-        {children}
+    <div className="layout flex min-h-dvh">
+      {/* background circles */}
+      <div className="fixed w-[550px] h-[550px] aspect-square bg-primary/10 dark:bg-primary/20 rounded-full blur-[200px] -z-10 -top-4 -left-4" />
+      <div className="fixed w-[550px] h-[550px] aspect-square bg-primary/5 rounded-full blur-3xl -z-10 -bottom-2 -right-2" />
+      <SideBar />
+      <main className="grow">
+        <Header />
+        <section className="p-6">{children}</section>
       </main>
     </div>
   );
