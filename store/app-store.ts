@@ -31,8 +31,7 @@ export const useSideBarStore = create<SideBarState>()(
   persist(
     (set) => ({
       open: true,
-      toggleSidebar: () =>
-        set((state) => ({ open: state.open ? false : true })),
+      toggleSidebar: () => set((state) => ({ open: !state.open })),
     }),
     { name: appStorageKeys.sidebarVisibility } // localStorage key
   )

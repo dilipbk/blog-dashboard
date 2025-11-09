@@ -4,6 +4,7 @@ import Image from "next/image";
 import DefaultBlogCover from "../blog-cover";
 import { cn } from "@/utils/cn";
 import Icon from "../icon";
+import Link from "next/link";
 
 const PostCard = ({
   title,
@@ -41,9 +42,12 @@ const PostCard = ({
           <Icon name="eye" size={16} /> {meta?.readTime}
         </p>
       </div>
-      <h2 className="text-xl font-semibold my-4 text-foreground/90 leading-relaxed">
-        {title}
-      </h2>
+      <Link
+        className="block transition-colors duration-500 text-foreground/90 hover:text-primary"
+        href="/"
+      >
+        <h2 className="text-xl font-semibold my-4 leading-7">{title}</h2>
+      </Link>
       <p className="leading-relaxed text-foreground/90">{description}</p>
 
       {/* background patterns */}

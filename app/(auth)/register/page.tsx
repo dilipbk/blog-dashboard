@@ -7,6 +7,19 @@ import Link from "next/link";
 import React from "react";
 
 const RegisterPage = async () => {
+  // const response = await fetch(
+  //   process.env.NEXT_PUBLIC_APP_URL! + "/api/register",
+  //   {
+  //     method: "POST",
+  //     headers: { "Content-Type": "application/json" },
+  //     body: JSON.stringify({
+  //       name: "dilip",
+  //       email: "dilip@gmail.com",
+  //       password: "123456",
+  //     }),
+  //   }
+  // );
+
   return (
     <div className="min-h-dvh p-4 mx-auto max-w-xl items-center justify-center flex flex-col gap-8 relative">
       {/* background circles */}

@@ -1,9 +1,14 @@
+"use client";
+
+import { useAuth } from "@/modules/auth/hooks/auth.hook";
 import { Button } from "../common/button";
 import Input from "../common/input";
+import Spinner from "../common/loader";
 
 const LoginForm = () => {
+  const { loginAction, loginPending } = useAuth();
   return (
-    <form className="space-y-4">
+    <form action={loginAction} className="space-y-4">
       <Input
         placeholder="john@example.com"
         id="email"
@@ -12,6 +17,7 @@ const LoginForm = () => {
         // inputSize="lg"
         autoFocus
       />
+
       <Input
         type="password"
         placeholder="Password"
@@ -21,8 +27,12 @@ const LoginForm = () => {
         // inputSize="lg"
       />
 
-      <Button size="xl" className="w-full font-semibold text-base">
-        Login
+      <Button
+        disabled={loginPending}
+        size="xl"
+        className="w-full font-semibold text-base"
+      >
+        {loginPending ? <Spinner /> : "Login"}
       </Button>
     </form>
   );

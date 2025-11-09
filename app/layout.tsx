@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { Toast } from "@/components/common/toast";
 
 const InterRegular = Inter({
   variable: "--font-inter",
@@ -32,6 +33,7 @@ export default function RootLayout({
         {/* background circles */}
         <div className="absolute w-[250px] h-[250px] aspect-square bg-primary/10 rounded-full blur-3xl -z-10 top-0 left-0" />
         <div className="absolute w-[250px] h-[250px] aspect-square bg-primary/10 rounded-full blur-3xl -z-10 bottom-0 right-0" />
+        <Toast position="top-right" />
         <ThemeProvider>
           <div id="main">{children}</div>
         </ThemeProvider>
