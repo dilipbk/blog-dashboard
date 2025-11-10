@@ -21,4 +21,6 @@ export interface PostCardProps {
   meta?: MetaProps;
   className?: string;
   shouldRedirect: boolean;
+  onDelete: (id: number) => void;
+  deleting?: boolean;
 }

@@ -11,6 +11,7 @@ import {
 import { toast } from "@/lib/toast";
 import { useParams, useRouter } from "next/navigation";
 import { updatePostAction } from "@/app/actions/update-post";
+import { deletePostAction } from "@/app/actions/delete-post";
 
 const usePosts = () => {
   const [postDetail, setPostDetail] = useState<PostItemProps | null>(null);
@@ -36,18 +37,19 @@ const usePosts = () => {
 
   const [creating, startCreatePostTransition] = useTransition();
   const [updating, startUpdatePostTransition] = useTransition();
+  const [deleting, startDeletePostTransition] = useTransition();
 
   const [posts, setPosts] = useState<PostItemProps[]>([]);
 
   const [fetching, startPostsTransition] = useTransition();
 
-  const [fetchingDetail, startPostDetailTransition] = useTransition();
+  const [_, startPostDetailTransition] = useTransition();
 
   useEffect(() => {
     if (postDetail) reset(postDetail);
   }, [postDetail, reset]);
 
-  useEffect(() => {
+  const getPosts = () => {
     startPostsTransition(async () => {
       const response = await getAllPosts();
       if (!response?.success && response.message) {
@@ -56,6 +58,10 @@ const usePosts = () => {
       }
       setPosts(response?.data as PostItemProps[]);
     });
+  };
+
+  useEffect(() => {
+    getPosts();
 
     if (postId)
       startPostDetailTransition(async () => {
@@ -93,6 +99,16 @@ const usePosts = () => {
     });
   });
 
+  const handleDelete = (id: number) => {
+    startDeletePostTransition(async () => {
+      const response = await deletePostAction(id);
+      if (!response.success) return toast.error(response.message);
+      toast.success(response.message);
+      getPosts();
+      return router.replace("/");
+    });
+  };
+
   return {
     control,
     getValues,
@@ -103,6 +119,8 @@ const usePosts = () => {
     pending: creating || updating,
     posts,
     fetching,
+    handleDelete,
+    deleting,
   };
 };
 

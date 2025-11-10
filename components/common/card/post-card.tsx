@@ -6,6 +6,8 @@ import Icon from "../icon";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { toast } from "@/lib/toast";
+import { Button } from "../button";
+import Spinner from "../loader";
 
 const PostCard = ({
   title,
@@ -15,6 +17,8 @@ const PostCard = ({
   id,
   className,
   shouldRedirect,
+  onDelete,
+  deleting = false,
 }: PostCardProps) => {
   return (
     <div
@@ -66,6 +70,16 @@ const PostCard = ({
 
       {/* background patterns */}
       <div className="absolute bottom-0 left-0 w-[250px] h-[150px] aspect-square rounded-full  bg-destructive/5 blur-3xl" />
+      <div className="absolute bottom-3 right-3 rounded-full border border-destructive/70 bg-destructive/20 hover:bg-destructive/70">
+        <Button
+          onClick={() => onDelete(id)}
+          className="rounded-full w-10 h-10 cursor-pointer"
+          variant="outline"
+          disabled={deleting}
+        >
+          {deleting ? <Spinner /> : <Icon name="trash" />}
+        </Button>
+      </div>
     </div>
   );
 };

@@ -7,7 +7,7 @@ import { useAuth } from "@/modules/auth/hooks/auth.hook";
 // import usePosts from "../hooks/posts.hook.ts";
 
 const Posts = () => {
-  const { fetching, posts } = usePosts();
+  const { fetching, posts, handleDelete, deleting } = usePosts();
   const { user } = useAuth();
 
   if (fetching)
@@ -36,6 +36,8 @@ const Posts = () => {
             description={body}
             shouldRedirect={!!(userId === user?.id)}
             meta={{ author, createdAt, readTime }}
+            onDelete={handleDelete}
+            deleting={deleting}
           />
         )
       )}
