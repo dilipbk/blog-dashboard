@@ -6,15 +6,20 @@ import Input from "../common/input";
 import Spinner from "../common/loader";
 
 const LoginForm = () => {
-  const { loginAction, loginPending } = useAuth();
+  const {
+    onLogin,
+    login_processing,
+    loginRegister,
+    loginFormState: { errors },
+  } = useAuth();
   return (
-    <form action={loginAction} className="space-y-4">
+    <form onSubmit={onLogin} className="space-y-4">
       <Input
         placeholder="john@example.com"
         id="email"
-        name="email"
+        register={loginRegister("email")}
+        error={errors.email?.message}
         label="Email"
-        // inputSize="lg"
         autoFocus
       />
 
@@ -22,17 +27,17 @@ const LoginForm = () => {
         type="password"
         placeholder="Password"
         id="password"
-        name="password"
+        register={loginRegister("password")}
+        error={errors.password?.message}
         label="Password"
-        // inputSize="lg"
       />
 
       <Button
-        disabled={loginPending}
+        disabled={login_processing}
         size="xl"
         className="w-full font-semibold text-base"
       >
-        {loginPending ? <Spinner /> : "Login"}
+        {login_processing ? <Spinner /> : "Login"}
       </Button>
     </form>
   );

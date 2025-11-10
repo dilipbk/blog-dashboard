@@ -5,12 +5,12 @@ import path from "path";
 import { cookies } from "next/headers";
 import { comparePassword } from "@/lib/bcrypt";
 import { createToken } from "@/lib/jwt";
+import { LoginProps } from "@/modules/auth/@types";
 
 const usersPath = path.join(process.cwd(), "data/users.json");
 
-export async function loginUser(_: unknown, formData: FormData) {
-  const email = formData.get("email") as string;
-  const password = formData.get("password") as string;
+export async function loginUser(data: LoginProps) {
+  const { email, password } = data;
 
   const users = JSON.parse(fs.readFileSync(usersPath, "utf8"));
   const user = users.find(
@@ -18,7 +18,7 @@ export async function loginUser(_: unknown, formData: FormData) {
   );
 
   if (!user || !comparePassword(password, user.password)) {
-    return { error: "Invalid credentials" };
+    return { success: false, error: "Invalid credentials" };
   }
 
   const token = createToken({ id: user.id, email: user.email });

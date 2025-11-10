@@ -1,11 +1,9 @@
 "use server";
+import { hashPassword } from "@/lib/bcrypt";
+import { RegisterProps } from "@/modules/auth/@types";
 import fs from "fs";
 import path from "path";
-import { cookies } from "next/headers";
-import { hashPassword } from "@/lib/bcrypt";
-import { createToken } from "@/lib/jwt";
 import { z } from "zod";
-import { redirect } from "next/navigation";
 
 const usersPath = path.join(process.cwd(), "data/users.json");
 
@@ -16,14 +14,8 @@ const registerSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-export async function registerUser(_state: unknown, formData: FormData) {
-  const rawData = {
-    name: formData.get("name"),
-    email: formData.get("email"),
-    password: formData.get("password"),
-  };
-
-  const result = registerSchema.safeParse(rawData);
+export async function registerUser(data: RegisterProps) {
+  const result = registerSchema.safeParse(data);
   if (!result.success) {
     return { success: false, errors: result.error.flatten().fieldErrors };
   }

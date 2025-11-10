@@ -9,12 +9,13 @@ export async function getCurrentUser() {
   if (!token) return null;
 
   const decoded = verifyToken(token) as { id: number; email: string } | null;
+
   if (!decoded) return null;
 
   const usersPath = path.join(process.cwd(), "data/users.json");
   const users = JSON.parse(fs.readFileSync(usersPath, "utf8"));
 
-  const loggedInUser = users.find((u: { id: number }) => u.id === decoded.id);
+  const loggedInUser = users.find((u: { id: number }) => +u.id === decoded.id);
 
   return loggedInUser
     ? {

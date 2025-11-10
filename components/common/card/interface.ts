@@ -8,15 +8,17 @@ export interface CardProps {
 }
 
 type MetaProps = {
-  author: string;
+  author: string | null;
   createdAt: string;
-  readTime: string;
+  readTime?: number;
 };
 
 export interface PostCardProps {
+  id: number;
   title: string;
   description: string;
   coverImageUrl?: string;
   meta?: MetaProps;
   className?: string;
+  shouldRedirect: boolean;
 }

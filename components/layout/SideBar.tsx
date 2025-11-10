@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import Logo from "../common/logo";
 import { useSideBarStore } from "@/store/app-store";
 import { cn } from "@/utils/cn";
-import { useEffect, useState } from "react";
 import { logoutUser } from "@/app/actions/logout";
 import { Button } from "../common/button";
 import { toast } from "@/lib/toast";
@@ -20,10 +19,9 @@ const links = [
   },
   {
     label: "Create Post",
-    path: "/posts",
+    path: "/posts/create",
     icon: <Icon name="podcast" size={ICON_SIZE} />,
   },
-
   {
     label: "Profile",
     path: "/login",
@@ -78,10 +76,10 @@ const SideBar = () => {
               onClick={onClick}
               size="xl"
               className="absolute text-center font-semibold text-base bottom-10 left-1/2 
-              border border-destructive/30
+              border border-destructive/40
               -translate-x-1/2 w-[calc(100%-32px)]
               text-foreground/90 
-              bg-destructive/5! hover:bg-destructive/20! transition-colors duration-200"
+              bg-destructive/20! hover:bg-destructive/40! transition-colors duration-200"
             >
               {label} {icon}
             </Button>
