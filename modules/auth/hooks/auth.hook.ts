@@ -61,7 +61,10 @@ export const useAuth = () => {
       if (user) {
         setUser(user);
         router.replace("/");
-      } else setUser(null);
+      } else {
+        router.replace("/login");
+        setUser(null);
+      }
     })();
   }, [router]);
 
